@@ -1,0 +1,320 @@
+<template>
+    <!--Add Account Form-->
+    <template lwc:if={isAddAccFormVisible}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+        <button onclick={showAddAccountFormHandler} class="slds-button slds-button_icon slds-modal__close">
+        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+        </svg>
+        <span class="slds-assistive-text" >Cancel and close</span>
+        </button>
+        <div class="slds-modal__header">
+        <h1 id="modal-heading-01" class="slds-modal__title slds-hyphenate" tabindex="-1">Add Account</h1>
+        </div>
+        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+            <!-- <lightning-record-form
+            object-api-name="Account"
+            fields={fields}
+            columns="2"
+            onsuccess={addAccountSuccessHandler}>
+            </lightning-record-form> -->
+            <lightning-record-edit-form object-api-name="Account">
+                <lightning-messages> </lightning-messages>
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field data-id="Name" field-name="Name" value={accName}> </lightning-input-field>
+                        <lightning-input-field data-id="AnnualRevenue" field-name="AnnualRevenue" value={annualRevenueValue}> </lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field data-id="Industry" field-name="Industry" value={industryValue}> </lightning-input-field>
+                    </div>
+                </div>
+            </lightning-record-edit-form>
+        </div>
+        <div class="slds-modal__footer">
+        <button class="slds-button slds-button_brand" onclick={addAccountSubmitHandler}>Save</button>
+        </div>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        
+    </template>
+    <!--Edit Account Form-->
+    <template lwc:if={isUpdateAccFormVisible}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+        <button onclick={showUpdateAccountFormHandler} class="slds-button slds-button_icon slds-modal__close">
+        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+        </svg>
+        <span class="slds-assistive-text" >Cancel and close</span>
+        </button>
+        <div class="slds-modal__header">
+        <h1 class="slds-modal__title slds-hyphenate" tabindex="-1">Edit Account</h1>
+        </div>
+        <div class="slds-modal__content slds-p-around_medium">
+            <lightning-record-edit-form object-api-name="Account">
+                <lightning-messages> </lightning-messages>
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field data-id="Name" field-name="Name" value={accNameExistingValue}> </lightning-input-field>
+                        <lightning-input-field data-id="AnnualRevenue" field-name="AnnualRevenue" value={annualRevenueExistingValue}> </lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field data-id="Industry" field-name="Industry" value={industryExistingValue}> </lightning-input-field>
+                    </div>
+                </div>
+            </lightning-record-edit-form>
+        </div>
+        <div class="slds-modal__footer">
+        <button class="slds-button slds-button_brand" onclick={updateAccountSubmitHandler}>Save</button>
+        </div>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!--Add Contact Form-->
+    <template lwc:if={isContactFormVisible}>
+        <section role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="modal-heading-01" class="slds-modal slds-fade-in-open slds-modal_medium">
+        <div class="slds-modal__container">
+        <button onclick={showAddContactFormHandler} class="slds-button slds-button_icon slds-modal__close">
+        <svg class="slds-button__icon slds-button__icon_large" aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#close"></use>
+        </svg>
+        <span class="slds-assistive-text" >Cancel and close</span>
+        </button>
+        <div class="slds-modal__header">
+        <h1 class="slds-modal__title slds-hyphenate" tabindex="-1">Add Contacts</h1>
+        </div>
+        <div class="slds-modal__content slds-p-around_medium">
+            <template lwc:if={contacts}>
+                <!-- <template for:each={contacts} for:item="conRec"> -->
+                    <!-- <div  key={conRec.conTempId}>
+                        <lightning-input data-key={conRec.conTempId} type="text" label="First Name"></lightning-input>
+                        <lightning-input data-key={conRec.conTempId} type="text" label="Last Name"></lightning-input>
+                        <lightning-input data-key={conRec.conTempId} type="email" label="Email"></lightning-input>
+                        <lightning-input data-key={conRec.conTempId} type="phone" label="Mobile"></lightning-input>
+                    </div> -->
+                    <table aria-multiselectable="true" class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols" role="grid" aria-label="Example advanced table of Opportunities in actionable mode">
+                    <thead>
+                    <tr class="slds-line-height_reset">
+                    <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="First Name">First Name</span>
+                    </th>
+                    <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="Last Name">Last Name</span>
+                    </th>
+                    <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="Email">Email</span>
+                    </th>
+                    <!-- <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="Gender">Gender</span>
+                    </th> -->
+                    <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                    <lightning-button-icon onclick={addContactHandler} icon-name="utility:adduser"   variant="brand" alternative-text="Add user" class="slds-m-left_xx-small" title="Add user"></lightning-button-icon>
+                    </th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={contacts} for:item="conRec">
+                        <tr key={conRec.conTempId} aria-selected="false" class="slds-hint-parent">
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <lightning-input type="text" variant="label-hidden" label="FirstName" data-key={accUpdateTempId} data-temp-id={conRec.conTempId} name="FirstName" onblur={contactInputHandler} required></lightning-input>
+                        </td>
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <lightning-input type="text" variant="label-hidden" label="LastName" data-key={accUpdateTempId} data-temp-id={conRec.conTempId} name="LastName" onblur={contactInputHandler}></lightning-input>
+                        </td>
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <lightning-input type="email" variant="label-hidden" label="Email" data-key={accUpdateTempId} data-temp-id={conRec.conTempId} name="Email" onblur={contactInputHandler}></lightning-input>
+                        </td>
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <!-- <lightning-input type="text" variant="label-hidden" label="Gender" required></lightning-input> -->
+                        <!-- <lightning-combobox
+                            name="GenderIdentity"
+                            variant="label-hidden"
+                            label="Gender"
+                            data-temp-id={conRec.conTempId}
+                            placeholder="Select Gender"
+                            options={genderPicklistOptions}
+                            onchange={inputHandler}>
+                        </lightning-combobox> -->
+                        </td>
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <lightning-button-icon onclick={deleteContactHandler} icon-name="utility:delete" data-temp-id={conRec.conTempId}  variant="brand" alternative-text="Delete"   class="slds-m-left_xx-small" title="Delete"></lightning-button-icon>
+                        </td>
+                        </tr>
+                        </template>
+                    </tbody>
+                    </table>
+                </template>
+            <!-- </template> -->
+            <!-- <lightning-record-edit-form object-api-name="Account">
+                <lightning-messages> </lightning-messages>
+                <div class="slds-grid">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field data-id="Name" field-name="Name" value={accNameExistingValue}> </lightning-input-field>
+                        <lightning-input-field data-id="AnnualRevenue" field-name="AnnualRevenue" value={annualRevenueExistingValue}> </lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field data-id="Industry" field-name="Industry" value={industryExistingValue}> </lightning-input-field>
+                    </div>
+                </div>
+            </lightning-record-edit-form> -->
+        </div>
+        <div class="slds-modal__footer">
+        <button class="slds-button slds-button_brand" onclick={contactSubmitHandler}>Save</button>
+        </div>
+        </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+    </template>
+    <!--// Header-->
+    <div>
+        <article class="slds-card">
+        <div class="slds-page-header">
+            <div class="slds-page-header__row">
+            <div class="slds-page-header__col-title">
+            <div class="slds-media">
+            <!-- <div class="slds-media__figure">
+                 <lightning-icon icon-name="standard:account" alternative-text="Account" title="Account"></lightning-icon>
+            </div> -->
+            <div class="slds-media__body">
+            <div class="slds-page-header__name">
+            <div class="slds-page-header__name-title">
+            <h1>
+            <span class="slds-text-heading_small">Accounts Contacts</span>
+            </h1>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            <div class="slds-page-header__col-actions">
+            <div class="slds-page-header__controls">
+            <div class="slds-page-header__control">
+            <ul class="slds-button-group-list">
+            <li>
+            <button class="slds-button slds-button_neutral" onclick={showAddAccountFormHandler}>Add Account</button>
+            </li>
+            <li>
+            <button class="slds-button slds-button_brand">Save</button>
+            </li>
+            </ul>
+            </div>
+            </div>
+            </div> 
+            </div>
+        </div>
+        </article>
+    </div>
+    <!-- // Body-->
+    <div>
+        <template lwc:if={accounts}>
+            <template for:each={accounts} for:item="accRec">
+                <!-- <div key={accRec.tempId}>{accRec.Name}</div> -->
+                <article class="slds-card" key={accRec.tempId} style="padding: 10px;background-color: beige;">
+                <div class="slds-page-header">
+                    <div class="slds-page-header__row">
+                    <div class="slds-page-header__col-title">
+                    <div class="slds-media">
+                    <div class="slds-media__figure">
+                        <lightning-icon icon-name="standard:account" alternative-text="Account" title="Account"></lightning-icon>
+                    </div>
+                    <div class="slds-media__body">
+                    <div class="slds-page-header__name">
+                    <div class="slds-page-header__name-title">
+                    <h1>
+                    <span class="slds-text-heading_small">{accRec.Name}</span>
+                    </h1>
+                    </div>
+                    </div>
+                    </div>
+                    </div>
+                    </div>
+                    <div class="slds-page-header__col-actions">
+                    <div class="slds-page-header__controls">
+                    <div class="slds-page-header__control">
+                    <ul class="slds-button-group-list">
+                    <li>
+                    <button data-acc-id={accRec.tempId} class="slds-button slds-button_brand" onclick={contactFormHandler}>Add Contact</button>
+                    </li>
+                    <li>
+                    <button data-acc-id={accRec.tempId} class="slds-button slds-button_neutral" onclick={editAccountHandler}>Edit Account</button>
+                    </li>
+                    </ul>
+                    </div>
+                    </div>
+                    </div> 
+                    </div>
+                </div>
+                <template lwc:if={contacts}>
+                <!-- <template for:each={contacts} for:item="conRec"> -->
+                    <!-- <div  key={conRec.conTempId}>
+                        <lightning-input data-key={conRec.conTempId} type="text" label="First Name"></lightning-input>
+                        <lightning-input data-key={conRec.conTempId} type="text" label="Last Name"></lightning-input>
+                        <lightning-input data-key={conRec.conTempId} type="email" label="Email"></lightning-input>
+                        <lightning-input data-key={conRec.conTempId} type="phone" label="Mobile"></lightning-input>
+                    </div> -->
+                    <table aria-multiselectable="true" class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols" role="grid" aria-label="Example advanced table of Opportunities in actionable mode">
+                    <thead>
+                    <tr class="slds-line-height_reset">
+                    <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="First Name">First Name</span>
+                    </th>
+                    <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="Last Name">Last Name</span>
+                    </th>
+                    <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="Email">Email</span>
+                    </th>
+                    <!-- <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                        <span class="slds-truncate" title="Gender">Gender</span>
+                    </th> -->
+                    <!-- <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+                    <lightning-button-icon onclick={addContactHandler} icon-name="utility:adduser"   variant="brand" alternative-text="Add user" class="slds-m-left_xx-small" title="Add user"></lightning-button-icon>
+                    </th> -->
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={accRec.contacts} for:item="conRec">
+                        <tr key={conRec.conTempId} aria-selected="false" class="slds-hint-parent">
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <span>{conRec.FirstName}</span>
+                        </td>
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <span>{conRec.LastName}</span>
+                        </td>
+                        <td class="slds-cell_action-mode" role="gridcell">
+                            <span>{conRec.Email}</span>
+                        </td>
+                        <td class="slds-cell_action-mode" role="gridcell">
+                        <!-- <lightning-input type="text" variant="label-hidden" label="Gender" required></lightning-input> -->
+                        <!-- <lightning-combobox
+                            name="GenderIdentity"
+                            variant="label-hidden"
+                            label="Gender"
+                            data-temp-id={conRec.conTempId}
+                            placeholder="Select Gender"
+                            options={genderPicklistOptions}
+                            onchange={inputHandler}>
+                        </lightning-combobox> -->
+                        </td>
+                        <!-- <td class="slds-cell_action-mode" role="gridcell">
+                        <lightning-button-icon onclick={deleteContactHandler} icon-name="utility:delete" data-temp-id={conRec.conTempId}  variant="brand" alternative-text="Delete"   class="slds-m-left_xx-small" title="Delete"></lightning-button-icon>
+                        </td> -->
+                        </tr>
+                        </template>
+                    </tbody>
+                    </table>
+                </template>
+                </article>
+            </template>
+        </template>
+    </div>
+    <!--// Footer-->
+    <!-- <div class="slds-modal__footer">
+      <button class="slds-button slds-button_neutral" aria-label="Cancel and close">Cancel</button>
+      <button class="slds-button slds-button_brand">Save</button>
+    </div> -->
+</template>

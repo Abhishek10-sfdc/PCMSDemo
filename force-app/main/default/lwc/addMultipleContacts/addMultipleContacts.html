@@ -1,0 +1,137 @@
+<template>
+    <!--Header-->
+    <div class="slds-modal__header slds-page-header__title">       
+        Add Multiple Contacts
+    </div>
+    <!--Body-->
+    <div>
+        <table aria-multiselectable="true" class="slds-table slds-table_bordered slds-table_fixed-layout slds-table_resizable-cols" role="grid" aria-label="Example advanced table of Opportunities in actionable mode">
+        <thead>
+        <tr class="slds-line-height_reset">
+        <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+            <span class="slds-truncate" title="First Name">First Name</span>
+        <!-- <a class="slds-th__action slds-text-link_reset" href="#" role="button" tabindex="0">
+        <span class="slds-assistive-text">Sort by: </span>
+        <div class="slds-grid slds-grid_vertical-align-center slds-has-flexi-truncate">
+        <span class="slds-truncate" title="Account Name">Account Name</span>
+        <span class="slds-icon_container slds-icon-utility-arrowdown">
+        <svg class="slds-icon slds-icon-text-default slds-is-sortable__icon " aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#arrowdown"></use>
+        </svg>
+        </span>
+        </div>
+        </a>
+        <div class="slds-resizable">
+        <input type="range" aria-label="Account Name column width" class="slds-resizable__input slds-assistive-text" id="cell-resize-handle-534" max="1000" min="20" tabindex="0" />
+        <span class="slds-resizable__handle">
+        <span class="slds-resizable__divider"></span>
+        </span>
+        </div> -->
+        </th>
+        <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+            <span class="slds-truncate" title="Last Name">Last Name</span>
+        <!-- <a class="slds-th__action slds-text-link_reset" href="#" role="button" tabindex="0">
+        <span class="slds-assistive-text">Sort by: </span>
+        <div class="slds-grid slds-grid_vertical-align-center slds-has-flexi-truncate">
+        <span class="slds-truncate" title="Close Date">Close Date</span>
+        <span class="slds-icon_container slds-icon-utility-arrowdown">
+        <svg class="slds-icon slds-icon-text-default slds-is-sortable__icon " aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#arrowdown"></use>
+        </svg>
+        </span>
+        </div>
+        </a>
+        <div class="slds-resizable">
+        <input type="range" aria-label="Close Date column width" class="slds-resizable__input slds-assistive-text" id="cell-resize-handle-535" max="1000" min="20" tabindex="0" />
+        <span class="slds-resizable__handle">
+        <span class="slds-resizable__divider"></span>
+        </span>
+        </div> -->
+        </th>
+        <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+            <span class="slds-truncate" title="Email">Email</span>
+        <!-- <a class="slds-th__action slds-text-link_reset" href="#" role="button" tabindex="0">
+        <span class="slds-assistive-text">Sort by: </span>
+        <div class="slds-grid slds-grid_vertical-align-center slds-has-flexi-truncate">
+        <span class="slds-truncate" title="Stage">Stage</span>
+        <span class="slds-icon_container slds-icon-utility-arrowdown">
+        <svg class="slds-icon slds-icon-text-default slds-is-sortable__icon " aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#arrowdown"></use>
+        </svg>
+        </span>
+        </div>
+        </a>
+        <div class="slds-resizable">
+        <input type="range" aria-label="Stage column width" class="slds-resizable__input slds-assistive-text" id="cell-resize-handle-536" max="1000" min="20" tabindex="0" />
+        <span class="slds-resizable__handle">
+        <span class="slds-resizable__divider"></span>
+        </span>
+        </div> -->
+        </th>
+        <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+            <span class="slds-truncate" title="Gender">Gender</span>
+        <!-- <a class="slds-th__action slds-text-link_reset" href="#" role="button" tabindex="0">
+        <span class="slds-assistive-text">Sort by: </span>
+        <div class="slds-grid slds-grid_vertical-align-center slds-has-flexi-truncate">
+        <span class="slds-truncate" title="Confidence">Confidence</span>
+        <span class="slds-icon_container slds-icon-utility-arrowdown">
+        <svg class="slds-icon slds-icon-text-default slds-is-sortable__icon " aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#arrowdown"></use>
+        </svg>
+        </span>
+        </div>
+        </a>
+        <div class="slds-resizable">
+        <input type="range" aria-label="Confidence column width" class="slds-resizable__input slds-assistive-text" id="cell-resize-handle-537" max="1000" min="20" tabindex="0" />
+        <span class="slds-resizable__handle">
+        <span class="slds-resizable__divider"></span>
+        </span>
+        </div> -->
+        </th>
+        <th aria-sort="none" class="slds-is-resizable slds-is-sortable slds-cell_action-mode" scope="col">
+        <lightning-button-icon onclick={addContactHandler} icon-name="utility:adduser"   variant="brand" alternative-text="Add user" class="slds-m-left_xx-small" title="Add user"></lightning-button-icon>
+        </th>
+        </tr>
+        </thead>
+        <tbody>
+            <template for:each={contacts} for:item="conRec">
+            <tr key={conRec.tempId} aria-selected="false" class="slds-hint-parent">
+            <td class="slds-cell_action-mode" role="gridcell">
+            <lightning-input type="text" variant="label-hidden" label="FirstName" data-temp-id={conRec.tempId} name="FirstName" onblur={inputHandler} required></lightning-input>
+            </td>
+            <td class="slds-cell_action-mode" role="gridcell">
+            <lightning-input type="text" variant="label-hidden" label="LastName" data-temp-id={conRec.tempId} name="LastName" onblur={inputHandler}></lightning-input>
+            </td>
+            <td class="slds-cell_action-mode" role="gridcell">
+            <lightning-input type="email" variant="label-hidden" label="Email" data-temp-id={conRec.tempId} name="Email" onblur={inputHandler}></lightning-input>
+            </td>
+            <td class="slds-cell_action-mode" role="gridcell">
+            <!-- <lightning-input type="text" variant="label-hidden" label="Gender" required></lightning-input> -->
+            <lightning-combobox
+                name="GenderIdentity"
+                variant="label-hidden"
+                label="Gender"
+                data-temp-id={conRec.tempId}
+                placeholder="Select Gender"
+                options={genderPicklistOptions}
+                onchange={inputHandler}>
+            </lightning-combobox>
+            </td>
+            <td class="slds-cell_action-mode" role="gridcell">
+            <lightning-button-icon onclick={deleteContactHandler} icon-name="utility:delete" data-temp-id={conRec.tempId}  variant="brand" alternative-text="Delete"   class="slds-m-left_xx-small" title="Delete"></lightning-button-icon>
+            </td>
+            <!-- <td class="slds-cell_action-mode" role="gridcell">
+            <div class="slds-truncate" title="jrogers@acme.com">
+            <a href="#" tabindex="0">jrogers@acme.com</a>
+            </div>
+            </td> -->
+            </tr>
+            </template>
+        </tbody>
+        </table>
+    </div>
+    <!--Footer-->
+    <div class="slds-modal__footer">
+        <lightning-button variant="Brand" label="Save" onclick={saveHandler}></lightning-button>
+    </div>
+</template>
